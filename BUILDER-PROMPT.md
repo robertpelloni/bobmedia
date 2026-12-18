@@ -41,3 +41,25 @@ family, under the same pattern as blib and btk.
 6. **Stabilization gate.** Combining work in this repo follows the gate
    Robert set Dec 18: library/tooling (btk/blib) and language (blang)
    stabilize first.
+
+---
+
+## Build instructions — added Dec 18, 2026 (documentation only; no build run)
+## Toolchain
+FFmpeg is configure + make (provision NASM/YASM and the codec dev libraries — x264/x265 from bobcodec when linking them); GStreamer and libvips are Meson; ImageMagick is autotools or CMake; OpenCV is CMake and the heavy pin.
+
+## Build order (against the pinned references)
+1. `libs/ffmpeg` (baseline build, system codecs only for the first pass). 2. `libs/gstreamer` (Meson, monorepo — build the core + base/good plugin sets). 3. `libs/libvips` (Meson, against system image libs; formats live in bobimage). 4. `libs/imagemagick` (configure/CMake). 5. `libs/opencv` last (CMake, core + imgproc + videoio only for the verification build).
+
+## Entry points
+FFmpeg: `./configure && make`. GStreamer/libvips: `meson setup build && ninja -C build`. OpenCV: `cmake -S . -B build -G Ninja` with a minimal module set.
+
+## Verification a builder runs first
+1. Pin audit against .gitmodules and registry §8. 2. Each project's own test suite green (gst's `meson test`, vips' suite, OpenCV's core tests). 3. Golden transcode: a short reference clip through FFmpeg and through GStreamer's pipeline, frames extracted and checksummed — the checksums are the evidence.
+
+**Standing constraints on any future build:** the pinned references are
+read-only inputs — never edit inside a submodule; all combined code lands in
+this repo's own tree. Licences are load-bearing: record provenance per
+component before absorbing anything. Any failure stops and is reported;
+nothing is claimed built on the strength of a command merely having run —
+verification output is the evidence.
