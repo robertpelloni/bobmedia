@@ -1,0 +1,15 @@
+[submodule "libs/ffmpeg"]
+	path = libs/ffmpeg
+	url = https://github.com/FFmpeg/FFmpeg.git
+[submodule "libs/gstreamer"]
+	path = libs/gstreamer
+	url = https://github.com/GStreamer/gstreamer.git
+[submodule "libs/libvips"]
+	path = libs/libvips
+	url = https://github.com/libvips/libvips.git
+[submodule "libs/imagemagick"]
+	path = libs/imagemagick
+	url = https://github.com/ImageMagick/ImageMagick.git
+[submodule "libs/opencv"]
+	path = libs/opencv
+	url = https://github.com/opencv/opencv.git
