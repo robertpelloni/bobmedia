@@ -1,26 +1,35 @@
 # bobmedia
 
-**bobmedia — the media processing category library** of the b[lib] family.
+**BDK category library — media processing.** One category library per domain: the domain's major libraries, held as pinned reference submodules, to be combined into a unified library under the BDK program.
 
-Status: **STAGING (2026-12-18)** — repository created and reference submodules
-pinned under Robert's Dec 18, 2026 direction. No combining work has been
-done; it follows the stabilization gate (library/tooling/language first).
+## Status — Dec 29, 2026
 
-One category library per domain, each combining that category's major
-libraries as pinned reference submodules — these become "the libs for the
-other software eventually": the standard library layer the rest of the stack
-(btk/bobui, blang, bobwm, bobos) builds on. Registry:
-`~/workspace/explorer-os-split/SPLIT-REGISTRY.md`, §8. Build instructions:
-[BUILDER-PROMPT.md](BUILDER-PROMPT.md).
+**Staging: COMPLETE** (Dec 18, 2026). This repository is a pinned reference collection — the domain's major libraries held as git submodules at live-verified pins (table below). Combining them into a unified library is the long-term BDK program; no combining work has been run.
 
-## Reference submodules (`libs/`)
+**Build state: PARKED by Robert's standing ruling.** The BDK build is parked — the pinned-submodule structure is intact and held for the build when Robert authorizes it. Parked is not abandoned, and nothing in this repository is under active development.
+
+**Program:** BDK (Bob Development Kit), the library family of United Beats Technology Company (United Beats LLC). In the boblibs architecture spec (Dec 22, 2026), this collection is a Stratum-1 reference shelf. Program record: the BDK split registry, held by the BDK hub lane.
+
+## Scope
+
+Media processing pipelines — transcoding and manipulation frameworks. This is a combination-level shelf: its members compose the codec, image, and audio shelves rather than duplicating them.
+
+## Reference submodules (5)
 
 | Path | Source | Pin |
 |---|---|---|
-| libs/ffmpeg | FFmpeg/FFmpeg | c4abeda7de0ad38469805635d200cafd914b82ac |
-| libs/gstreamer | GStreamer/gstreamer | d305ea6365eeed4dba266a5000571f1080090b92 |
-| libs/libvips | libvips/libvips | 9e5a1d3bd3ca0e834f900066b204c2597a0d70a0 |
-| libs/imagemagick | ImageMagick/ImageMagick | 721a30228d2f07b4df752b8fcc6c242fc5ad9feb |
-| libs/opencv | opencv/opencv | 7c255ac05dcf30a2ede420326bf67a0710614802 |
+| libs/ffmpeg | https://github.com/FFmpeg/FFmpeg.git | c4abeda7de0ad38469805635d200cafd914b82ac |
+| libs/gstreamer | https://github.com/GStreamer/gstreamer.git | d305ea6365eeed4dba266a5000571f1080090b92 |
+| libs/imagemagick | https://github.com/ImageMagick/ImageMagick.git | 721a30228d2f07b4df752b8fcc6c242fc5ad9feb |
+| libs/libvips | https://github.com/libvips/libvips.git | 9e5a1d3bd3ca0e834f900066b204c2597a0d70a0 |
+| libs/opencv | https://github.com/opencv/opencv.git | 7c255ac05dcf30a2ede420326bf67a0710614802 |
 
-GStreamer is pinned from its GitHub mirror (GStreamer/gstreamer) of the canonical freedesktop GitLab home.
+Pins were live-verified at staging (Dec 18, 2026) and are read back from this repository's live tree for this rewrite. A pin is the version: a bump is a pin change, verified the same way.
+
+## Build instructions
+
+See [BUILDER-PROMPT.md](BUILDER-PROMPT.md). No build has been run; the parked state above governs.
+
+## License
+
+No LICENSE file in this repository as of Dec 29, 2026. Each pinned upstream carries its own license in its own tree; any combination built from this shelf inherits the strictest license among its members.
